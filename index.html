@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💙 Boyfriend Quiz 💙</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fce4ec, #e3f2fd);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fade 0.5s ease;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      margin-top: 0;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #f8bbd0;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #f48fb1;
+      color: white;
+    }
+    .question {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    .love {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<form id="quizForm"
+action="https://docs.google.com/forms/d/e/1FAIpQLSdTzbJmPo7n1NhQL6dGyqr0P1QWatqp9z6osMyP8sbFWVQhMA/formResponse"
+method="POST">
+
+<div class="card">
+
+<h1>💙 Important Quiz 💙</h1>
+<p>Answer honestly… or face consequences 😌</p>
+
+<!-- Q1 -->
+<div class="question active" id="q1">
+  <p>1️⃣ When did we meet for the first time?</p>
+
+  <button type="button" onclick="wrong('Almost 😏','q1','q2')">15th March</button>
+  <button type="button" onclick="correct('entry.594114215','14th March','q1','q2')">14th March</button>
+  <button type="button" onclick="wrong('Nope 😌','q1','q2')">13th March</button>
+  <button type="button" onclick="wrong('I am disappointed 😭','q1','q2')">I don’t know</button>
+</div>
+
+<!-- Q2 -->
+<div class="question" id="q2">
+  <p>2️⃣ Are you stuck with me forever?</p>
+
+  <button type="button" onclick="wrong('Say it properly 😌','q2','q3')">Yes</button>
+  <button type="button" onclick="correct('entry.1346808326','A big yessss','q2','q3')">A big yessss</button>
+  <button type="button" onclick="wrong('Wrong universe 😠','q2','q3')">No</button>
+</div>
+
+<!-- Q3 -->
+<div class="question" id="q3">
+  <p>3️⃣ Which chocolate did you gift me the most?</p>
+
+  <button type="button" onclick="wrong('Nice try 🍫','q3','q4')">Dairy Milk</button>
+  <button type="button" onclick="correct('entry.2045525184','Kitkat','q3','q4')">Kitkat</button>
+  <button type="button" onclick="wrong('Too fancy 😏','q3','q4')">Ferrero</button>
+</div>
+
+<!-- Q4 -->
+<div class="question" id="q4">
+  <p>4️⃣ Will you take me out on Valentine’s and also buy me flowers? 🌹</p>
+
+  <button type="button" onclick="valentineYes()">Yes 💐</button>
+  <button type="button" onclick="valentineNo()">No 😳</button>
+</div>
+
+<!-- FINAL -->
+<div class="question" id="final">
+  <h2>💖 Quiz Completed 💖</h2>
+  <p id="scoreText"></p>
+
+  <div class="love">
+    You officially passed my test 😌💙  
+    <br><br>
+    Thank you for being my favorite person,  
+    my safe place, and my forever choice.
+    <br><br>
+    I love you more than you’ll ever know 💕
+  </div>
+
+  <br>
+  <button type="submit">Submit Answers 💌</button>
+</div>
+
+</div>
+</form>
+
+<script>
+let score = 0;
+
+function correct(entry, value, current, next) {
+  score++;
+  let input = document.createElement("input");
+  input.type = "hidden";
+  input.name = entry;
+  input.value = value;
+  document.getElementById("quizForm").appendChild(input);
+
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(next).classList.add("active");
+}
+
+function wrong(msg, current, next) {
+  alert(msg);
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(next).classList.add("active");
+}
+
+function valentineNo() {
+  alert("🚨 WRONG ANSWER 🚨\nTry again before I cry 😌");
+}
+
+function valentineYes() {
+  score++;
+  let input = document.createElement("input");
+  input.type = "hidden";
+  input.name = "entry.1457975547";
+  input.value = "Yes";
+  document.getElementById("quizForm").appendChild(input);
+
+  document.getElementById("q4").classList.remove("active");
+  document.getElementById("final").classList.add("active");
+  document.getElementById("scoreText").innerText =
+    "Final Score: " + score + "/4 💙";
+}
+</script>
+
+</body>
+</html>
